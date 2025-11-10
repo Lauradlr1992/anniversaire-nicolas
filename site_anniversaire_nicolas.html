@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joyeux anniversaire — Nicolas</title>
+  <meta name="description" content="Site surprise d'anniversaire pour Nicolas" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink:#f7d6da; /* rose pâle */
+      --green:#9ecaa1; /* vert doux */
+      --black:#0f0f10;
+      --beige:#f6efe7;
+      --glass: rgba(255,255,255,0.6);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--beige),#fff);color:var(--black)}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:28px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--green));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:18px;color:var(--black);box-shadow:0 6px 18px rgba(15,15,16,0.08)}
+    nav{display:flex;gap:12px}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a.active{background:var(--black);color:var(--pink)}
+
+    /* Hero */
+    .hero{min-height:68vh;display:grid;align-items:center;grid-template-columns:1fr 420px;gap:24px;padding:36px 0}
+    .hero-left{padding:12px}
+    h1{font-family:'Playfair Display';font-size:44px;margin:0 0 8px}
+    p.lead{margin:0 0 20px;font-size:18px;line-height:1.5}
+    .enter-btn{display:inline-block;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--pink));color:var(--black);font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(158,202,161,0.12)}
+
+    .hero-right{position:relative;height:320px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4));box-shadow:0 12px 40px rgba(15,15,16,0.06);display:flex;align-items:center;justify-content:center}
+    .card{background:var(--glass);padding:18px;border-radius:14px;width:88%;text-align:center}
+    .card h3{margin:4px 0;font-family:'Playfair Display'}
+
+    /* sections */
+    section{padding:36px 0}
+    .grid{display:grid;gap:18px}
+    .two{grid-template-columns:repeat(2,1fr)}
+    .three{grid-template-columns:repeat(3,1fr)}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .photo{aspect-ratio:4/3;border-radius:12px;overflow:hidden;cursor:pointer;background:#eee;display:flex;align-items:center;justify-content:center}
+    .photo img{width:100%;height:100%;object-fit:cover}
+
+    /* lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:20px}
+    .lightbox img{max-width:95%;max-height:85%;border-radius:12px}
+
+    /* videos */
+    .videos .video{border-radius:12px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+    video{width:100%;height:100%;display:block}
+
+    /* cadeaux */
+    .gifts{display:flex;flex-direction:column;gap:12px}
+    .gift{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(250,250,250,0.9));box-shadow:0 6px 18px rgba(15,15,16,0.04);display:flex;align-items:center;justify-content:space-between}
+
+    /* playlist */
+    .playlist iframe{width:100%;height:380px;border-radius:12px;border:0}
+
+    footer{padding:28px 0;text-align:center;color:rgba(15,15,16,0.6)}
+
+    /* hearts animation */
+    .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .heart{position:absolute;width:18px;height:18px;background:var(--pink);transform:rotate(45deg);border-radius:4px;opacity:0.9}
+    .heart:before,.heart:after{content:'';position:absolute;background:var(--pink);width:18px;height:18px;border-radius:50%}
+    .heart:before{top:-9px;left:0}
+    .heart:after{left:-9px;top:0}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero-right{height:220px}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <div style="font-weight:700">Pour Nicolas</div>
+          <div style="font-size:12px;color:rgba(15,15,16,0.6)">Joyeux anniversaire</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <a href="#home" data-target="home" class="active">Accueil</a>
+        <a href="#album" data-target="album">Album</a>
+        <a href="#videos" data-target="videos">Vidéos</a>
+        <a href="#cadeaux" data-target="cadeaux">Cadeaux</a>
+        <a href="#playlist" data-target="playlist">Playlist</a>
+      </nav>
+    </header>
+
+    <!-- HERO / Accueil -->
+    <main>
+      <section id="home" class="hero" aria-label="Accueil">
+        <div class="hero-left">
+          <h1>Joyeux anniversaire mon amour</h1>
+          <p class="lead">Chaque année à tes côtés est un trésor. Voici une surprise préparée avec tout mon cœur — photos, vidéos, chansons et plus encore.</p>
+          <div style="display:flex;gap:12px;align-items:center">
+            <button id="enter" class="enter-btn">Entrer dans la surprise</button>
+            <div style="font-size:14px;color:rgba(15,15,16,0.6)">22 décembre • fête privée</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="card">
+            <h3>Pour Nicolas</h3>
+            <p style="margin:8px 0 12px;color:rgba(15,15,16,0.7)">Un petit site pour célébrer toi — navigue et découvre :)</p>
+            <div style="display:flex;gap:8px;justify-content:center">
+              <a href="#album" class="enter-btn" style="padding:8px 12px;font-size:14px">Voir les photos</a>
+              <a href="#playlist" class="enter-btn" style="padding:8px 12px;font-size:14px">Écouter</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Album -->
+      <section id="album">
+        <div class="wrap">
+          <h2>Album photo</h2>
+          <p style="color:rgba(15,15,16,0.6)">Clique sur une image pour l'agrandir.</p>
+          <div class="gallery" id="gallery">
+            <!-- Remplacez ces <div class="photo"> par vos images dans /assets/photos -->
+            <div class="photo" data-src="assets/photos/photo1.jpg"><img src="assets/photos/photo1.jpg" alt="photo 1"></div>
+            <div class="photo" data-src="assets/photos/photo2.jpg"><img src="assets/photos/photo2.jpg" alt="photo 2"></div>
+            <div class="photo" data-src="assets/photos/photo3.jpg"><img src="assets/photos/photo3.jpg" alt="photo 3"></div>
+            <div class="photo" data-src="assets/photos/photo4.jpg"><img src="assets/photos/photo4.jpg" alt="photo 4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Videos -->
+      <section id="videos">
+        <div class="wrap">
+          <h2>Montages vidéos</h2>
+          <p style="color:rgba(15,15,16,0.6)">Les vidéos s'intègrent directement ici. Vous pouvez utiliser des fichiers MP4 ou des liens YouTube.</p>
+          <div class="grid two videos">
+            <div class="video"><video controls src="assets/videos/video1.mp4" poster="assets/videos/poster1.jpg">Votre navigateur ne supporte pas la balise vidéo.</video></div>
+            <div class="video"><iframe width="100%" height="100%" src="https://www.youtube.com/embed/VIDEOPLACEHOLDER" title="YouTube video player" frameborder="0" allowfullscreen></iframe></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cadeaux -->
+      <section id="cadeaux">
+        <div class="wrap">
+          <h2>Idées / Cadeaux</h2>
+          <p style="color:rgba(15,15,16,0.6)">Voici quelques suggestions ou notes pour les cadeaux (utilisez cette page pour garder une liste privée ou partager des idées).</p>
+          <div class="gifts">
+            <div class="gift"><div><strong>Une escapade surprise</strong><div style="font-size:13px;color:rgba(15,15,16,0.6)">Week-end dans une maison de campagne</div></div><div>❤</div></div>
+            <div class="gift"><div><strong>Montre</strong><div style="font-size:13px;color:rgba(15,15,16,0.6)">Classique, cadran noir</div></div><div>🎁</div></div>
+            <div class="gift"><div><strong>Atelier photo</strong><div style="font-size:13px;color:rgba(15,15,16,0.6)">Pour capturer d'autres souvenirs</div></div><div>📸</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playlist -->
+      <section id="playlist">
+        <div class="wrap">
+          <h2>Playlist</h2>
+          <p style="color:rgba(15,15,16,0.6)">Écoute la playlist spécialement sélectionnée.</p>
+          <!-- Remplacez le src de l'iframe par votre lien Spotify Embed (Share > Embed playlist) -->
+          <div class="playlist"><iframe src="https://open.spotify.com/embed/playlist/PLAYLIST_ID_HERE" allow="encrypted-media"></iframe></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Site créé avec ❤️ — Personnalise les fichiers dans le dossier <code>/assets</code></div>
+    </footer>
+  </div>
+
+  <!-- lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="Agrandissement photo">
+  </div>
+
+  <script>
+    // NAV
+    document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{
+      e.preventDefault();
+      const t = a.getAttribute('data-target');
+      document.getElementById(t).scrollIntoView({behavior:'smooth'});
+      document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+    }));
+
+    // Enter button
+    document.getElementById('enter').addEventListener('click',()=>{
+      document.getElementById('home').scrollIntoView({behavior:'smooth'});
+    });
+
+    // LIGHTBOX gallery
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    gallery?.addEventListener('click',(e)=>{
+      const photo = e.target.closest('.photo');
+      if(!photo) return;
+      const src = photo.dataset.src || photo.querySelector('img')?.src;
+      lbImg.src = src;
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden','false');
+    });
+    lightbox.addEventListener('click',()=>{lightbox.style.display='none';lightbox.setAttribute('aria-hidden','true')});
+
+    // Hearts animation (option C)
+    const heartsContainer = document.getElementById('hearts');
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className='heart';
+      const size = 12 + Math.random()*22;
+      h.style.width = size+'px';
+      h.style.height = size+'px';
+      h.style.left = Math.random()*100+'%';
+      h.style.bottom = '-40px';
+      h.style.opacity = (0.5+Math.random()*0.6).toFixed(2);
+      heartsContainer.appendChild(h);
+      const duration = 4000 + Math.random()*3000;
+      h.animate([
+        {transform: 'translateY(0) rotate(45deg) scale(0.6)', opacity: h.style.opacity, offset:0},
+        {transform: 'translateY(-120vh) rotate(0deg) scale(1.1)', opacity:0, offset:1}
+      ],{duration:duration, easing:'linear'});
+      setTimeout(()=>{h.remove()}, duration+100);
+    }
+    // spawn hearts regularly but not too many
+    setInterval(spawnHeart, 600);
+
+    // Mobile: simple menu toggle (hide nav on small screens)
+    // Optional: we could add a hamburger menu here if needed.
+
+    // Accessibility: focus outlines
+    document.addEventListener('keydown',(e)=>{if(e.key==='Tab')document.body.classList.add('show-focus')});
+
+  </script>
+</body>
+</html>
